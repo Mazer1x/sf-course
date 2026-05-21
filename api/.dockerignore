@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.pyc
+.env
+.env.production
+nginx/
+chat-ui/
+docker-compose.yml
+Dockerfile
+.dockerignore
+*.md

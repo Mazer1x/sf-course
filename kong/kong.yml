@@ -1,0 +1,10 @@
+_format_version: "3.0"
+
+services:
+  - name: api
+    url: http://api:8000
+    routes:
+      - name: api-route
+        paths:
+          - /
+        strip_path: false

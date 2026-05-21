@@ -1,0 +1,14 @@
+[Unit]
+Description=Automatoria Telegram Bot
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/opt/automatoria/tg-bot
+ExecStart=/opt/automatoria/tg-bot/.venv/bin/python main.py
+Restart=always
+RestartSec=5
+EnvironmentFile=/opt/automatoria/tg-bot/.env
+
+[Install]
+WantedBy=multi-user.target

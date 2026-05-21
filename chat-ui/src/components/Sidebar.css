@@ -1,0 +1,214 @@
+/* ══════════════════════════════════════
+   Sidebar — Deep Current
+   Desktop: vertical side panel
+   Mobile: horizontal top bar
+   ══════════════════════════════════════ */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--c-surface-solid);
+  border-right: 1px solid var(--c-border);
+  padding: var(--sp-8) var(--sp-6);
+  overflow: hidden;
+  position: relative;
+  min-width: 0;
+  transition: background var(--dur-slow) ease, border-color var(--dur-slow) ease;
+}
+
+.sidebar__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+/* ── Brand ── */
+
+.sidebar__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.sidebar__logo {
+  width: 100px;
+  height: auto;
+  border-radius: var(--r-lg);
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px var(--c-accent-glow));
+  transition: filter var(--dur-slow) var(--ease-out);
+}
+.sidebar:hover .sidebar__logo {
+  filter: drop-shadow(0 0 30px var(--c-accent-glow))
+          drop-shadow(0 0 60px var(--c-violet-glow));
+}
+
+.sidebar__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+  letter-spacing: -0.03em;
+}
+
+/* ── Gradient divider ── */
+
+.sidebar__divider {
+  height: 2px;
+  background: var(--c-gradient-h);
+  border-radius: 1px;
+  opacity: 0.35;
+}
+
+/* ── Progress ── */
+
+.sidebar__progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.sidebar__stage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar__stage {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-accent-light);
+}
+
+.sidebar__pct {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar__bar {
+  height: 3px;
+  background: rgba(90, 120, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sidebar__bar-fill {
+  height: 100%;
+  background: var(--c-gradient-h);
+  border-radius: 2px;
+  transition: width var(--dur-slow) var(--ease-out);
+  box-shadow: 0 0 8px var(--c-accent-glow);
+}
+
+/* ── Cabinet ── */
+
+.sidebar__cabinet {
+  margin-top: auto;
+}
+
+.sidebar__cabinet-btn {
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  background: transparent;
+  border: 1px solid var(--c-border-hi);
+  border-radius: var(--r-sm);
+  color: var(--c-accent-light);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.sidebar__cabinet-btn:hover {
+  background: rgba(78, 111, 255, 0.08);
+  border-color: var(--c-accent);
+}
+
+/* ── Theme toggle ── */
+
+.sidebar__theme {
+  padding-top: var(--sp-4);
+}
+
+/* ── Decorative glow ── */
+
+.sidebar__glow {
+  position: absolute;
+  bottom: -60px;
+  left: -40px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c-accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(50px);
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════
+   Mobile: horizontal top bar
+   ═══════════════════════════════ */
+
+@media (max-width: 768px) {
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--sp-3) var(--sp-4);
+    padding-top: calc(var(--sp-3) + env(safe-area-inset-top, 0px));
+    border-right: none;
+    border-bottom: 1px solid var(--c-border);
+    gap: var(--sp-3);
+    flex-shrink: 0;
+  }
+
+  .sidebar__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-3);
+    flex: 1;
+  }
+
+  .sidebar__brand {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .sidebar__logo {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--r-sm);
+  }
+
+  .sidebar__name {
+    font-size: var(--fs-lg);
+  }
+
+  .sidebar__divider {
+    display: none;
+  }
+
+  .sidebar__progress {
+    margin-left: auto;
+    align-items: flex-end;
+    min-width: 100px;
+  }
+
+  .sidebar__theme {
+    margin-top: 0;
+    padding-top: 0;
+    margin-left: var(--sp-3);
+  }
+
+  .sidebar__glow {
+    display: none;
+  }
+}

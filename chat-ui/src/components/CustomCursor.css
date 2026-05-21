@@ -1,0 +1,77 @@
+/* ══════════════════════════════════════
+   Custom Cursor — Sleek Neon Outline
+   Theme-aware: dark/light variants
+   ══════════════════════════════════════ */
+
+/* ── DARK: dark body, blue neon outline ── */
+html,
+[data-theme="dark"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='26' viewBox='0 0 20 26'%3E%3Cpath d='M2 1L2 20L6.5 15.5L10 23L13 21.5L9.5 14L16 14Z' fill='%230d1025' stroke='%235b7fff' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 2 1, auto;
+}
+
+[data-theme="dark"] a,
+[data-theme="dark"] button,
+[data-theme="dark"] [role="button"],
+[data-theme="dark"] .qr-btn,
+[data-theme="dark"] .variant-chip,
+[data-theme="dark"] .splash__cta,
+[data-theme="dark"] select,
+[data-theme="dark"] label[for],
+[data-theme="dark"] summary {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='26' viewBox='0 0 20 26'%3E%3Cpath d='M2 1L2 20L6.5 15.5L10 23L13 21.5L9.5 14L16 14Z' fill='%231a1040' stroke='%23a78bfa' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 2 1, pointer;
+}
+
+/* ── Default interactive (no data-theme yet = dark) ── */
+a,
+button,
+[role="button"],
+.qr-btn,
+.variant-chip,
+.splash__cta,
+select,
+label[for],
+summary {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='26' viewBox='0 0 20 26'%3E%3Cpath d='M2 1L2 20L6.5 15.5L10 23L13 21.5L9.5 14L16 14Z' fill='%231a1040' stroke='%23a78bfa' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 2 1, pointer;
+}
+
+/* ── LIGHT: white body, blue stroke ── */
+[data-theme="light"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='26' viewBox='0 0 20 26'%3E%3Cpath d='M2 1L2 20L6.5 15.5L10 23L13 21.5L9.5 14L16 14Z' fill='%23f5f6fb' stroke='%233a52d0' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 2 1, auto;
+}
+
+[data-theme="light"] a,
+[data-theme="light"] button,
+[data-theme="light"] [role="button"],
+[data-theme="light"] .qr-btn,
+[data-theme="light"] .variant-chip,
+[data-theme="light"] .splash__cta,
+[data-theme="light"] select,
+[data-theme="light"] label[for],
+[data-theme="light"] summary {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='26' viewBox='0 0 20 26'%3E%3Cpath d='M2 1L2 20L6.5 15.5L10 23L13 21.5L9.5 14L16 14Z' fill='%23ffffff' stroke='%237c3aed' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 2 1, pointer;
+}
+
+/* ── Text: native I-beam ── */
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: text;
+}
+
+/* ── Disabled ── */
+button:disabled,
+input:disabled,
+.qr-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* ── Touch: native ── */
+@media (pointer: coarse) {
+  html, [data-theme="dark"], [data-theme="light"] {
+    cursor: auto;
+  }
+  a, button, [role="button"], .qr-btn, .variant-chip,
+  .splash__cta, select, label[for], summary {
+    cursor: auto;
+  }
+}

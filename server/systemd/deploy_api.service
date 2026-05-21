@@ -1,0 +1,19 @@
+[Unit]
+Description=Deploy API — управление версиями задеплоенных сайтов (automatoria.ru)
+After=network.target redis.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/deploy_api
+ExecStart=/opt/deploy_api/venv/bin/python app.py
+Restart=always
+RestartSec=5
+User=root
+Environment=GIT_BASE=/var/git/sites
+Environment=DEPLOY_SITES_BASE=/opt/deploy
+Environment=DEPLOY_SCRIPTS_DIR=/opt/deploy_api/scripts
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

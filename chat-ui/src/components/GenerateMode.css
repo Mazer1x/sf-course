@@ -1,0 +1,82 @@
+.generate-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-6);
+}
+
+/* ── Toggle pill ── */
+.generate-mode__toggle {
+  position: relative;
+  display: flex;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-hi);
+  border-radius: var(--r-full);
+  padding: 4px;
+  gap: 0;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Sliding highlight */
+.generate-mode__slider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: calc(50% - 4px);
+  background: var(--c-gradient);
+  border-radius: var(--r-full);
+  transition: transform var(--dur-normal) var(--ease-spring);
+  box-shadow: 0 2px 12px var(--c-accent-glow);
+  pointer-events: none;
+}
+
+.generate-mode__slider--left  { transform: translateX(0); }
+.generate-mode__slider--right { transform: translateX(calc(100% + 0px)); }
+
+/* Option buttons */
+.generate-mode__option {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-2);
+  border-radius: var(--r-full);
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+  color: var(--c-text-muted);
+}
+
+.generate-mode__option--active {
+  color: var(--c-on-accent);
+}
+
+.generate-mode__icon {
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+
+.generate-mode__label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+.generate-mode__sub {
+  font-size: var(--fs-xs);
+  opacity: 0.75;
+  line-height: 1;
+}
+
+/* ── CTA button ── */
+.generate-mode__cta {
+  width: 100%;
+  max-width: 320px;
+}

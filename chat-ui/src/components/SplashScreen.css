@@ -1,0 +1,296 @@
+/* ══════════════════════════════════════
+   SplashScreen — Deep Current Atmosphere
+   ══════════════════════════════════════ */
+
+.splash {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  padding: var(--sp-6);
+  padding-top: calc(var(--sp-6) + env(safe-area-inset-top, 0px));
+}
+
+/* ── Background gradient orbs ── */
+
+.splash__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.splash__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.splash__orb--1 {
+  width: 420px;
+  height: 420px;
+  top: 8%;
+  left: 8%;
+  background: radial-gradient(circle, rgba(78, 111, 255, 0.14) 0%, transparent 70%);
+  animation: orbDrift 10s ease-in-out infinite;
+}
+
+.splash__orb--2 {
+  width: 340px;
+  height: 340px;
+  bottom: 12%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+  animation: orbDrift 13s ease-in-out 3s infinite;
+}
+
+.splash__orb--3 {
+  width: 260px;
+  height: 260px;
+  top: 40%;
+  right: 28%;
+  background: radial-gradient(circle, rgba(78, 111, 255, 0.07) 0%, transparent 70%);
+  animation: orbDrift 16s ease-in-out 6s infinite;
+}
+
+/* ── Content ── */
+
+.splash__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+}
+
+/* ── Logo ── */
+
+.splash__logo-wrap {
+  width: 140px;
+  height: 140px;
+  border-radius: var(--r-2xl);
+  overflow: hidden;
+  margin-bottom: var(--sp-8);
+  box-shadow:
+    0 0 60px var(--c-accent-glow),
+    0 0 120px var(--c-violet-glow);
+  background: var(--c-avatar-bg);
+}
+
+.splash__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ── Title ── */
+
+.splash__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-5xl);
+  font-weight: var(--fw-extra);
+  letter-spacing: -0.04em;
+  line-height: var(--lh-tight);
+  margin-bottom: var(--sp-4);
+  color: var(--c-text);
+  background: var(--c-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Subtitle ── */
+
+.splash__subtitle {
+  font-size: var(--fs-lg);
+  color: var(--c-text-secondary);
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--sp-10);
+  font-weight: var(--fw-light);
+}
+
+/* ── CTA button — UIverse rotating gradient border ── */
+
+.splash__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  padding: var(--sp-4) var(--sp-8);
+  background: var(--c-gradient);
+  color: var(--c-on-accent);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semi);
+  letter-spacing: -0.01em;
+  border-radius: var(--r-full);
+  box-shadow:
+    var(--shadow-md),
+    0 0 30px var(--c-accent-glow);
+  transition: all var(--dur-normal) var(--ease-out);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Spinning gradient border glow */
+.splash__cta::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 800%;
+  top: 50%;
+  left: 50%;
+  margin-left: -100%;
+  margin-top: -400%;
+  background: conic-gradient(
+    var(--c-accent) 0%,
+    var(--c-violet) 25%,
+    var(--c-accent-light) 50%,
+    var(--c-violet-light) 75%,
+    var(--c-accent) 100%
+  );
+  z-index: -2;
+  animation: spin 3s linear infinite;
+}
+
+/* Inner fill over the spinning gradient */
+.splash__cta::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: var(--c-gradient);
+  z-index: -1;
+}
+
+/* Shimmer sweep on hover */
+.splash__cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 50px var(--c-accent-glow),
+    0 0 80px var(--c-violet-glow);
+}
+.splash__cta:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 80ms;
+}
+.splash__cta:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.splash__branch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  width: 100%;
+  max-width: 320px;
+}
+
+.splash__cta--secondary {
+  background: transparent;
+  color: var(--c-text-secondary);
+  border: 1px solid var(--c-border-soft);
+  box-shadow: none;
+}
+
+.splash__cta--secondary::before,
+.splash__cta--secondary::after {
+  display: none;
+}
+
+/* ── Auth link ── */
+
+.splash__auth {
+  margin-top: var(--sp-4);
+}
+
+.splash__auth-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  color: var(--c-accent-light);
+  font-weight: var(--fw-medium);
+  opacity: 0.8;
+  transition: opacity 0.15s;
+  padding: 0;
+}
+
+.splash__auth-link:hover {
+  opacity: 1;
+}
+
+/* ── Trust ── */
+
+.splash__trust {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+  font-size: var(--fs-xs);
+  color: var(--c-text-dim);
+  font-weight: var(--fw-medium);
+}
+
+.splash__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  opacity: 0.5;
+}
+
+/* ── Spinner ── */
+
+.splash__spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--c-spinner-track);
+  border-top-color: var(--c-spinner-fill);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Legal ── */
+
+.splash__legal {
+  margin-top: var(--sp-2);
+}
+
+.splash__legal-link {
+  font-size: 11px;
+  color: var(--c-text-muted);
+  text-decoration: none;
+  opacity: 0.5;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.splash__legal-link:hover {
+  opacity: 1;
+}
+
+/* ── Mobile ── */
+
+@media (max-width: 640px) {
+  .splash__logo-wrap {
+    width: 100px;
+    height: 100px;
+    margin-bottom: var(--sp-6);
+    border-radius: var(--r-xl);
+  }
+  .splash__title { font-size: var(--fs-3xl); }
+  .splash__subtitle { font-size: var(--fs-base); }
+  .splash__orb--1 { width: 200px; height: 200px; }
+  .splash__orb--2 { width: 180px; height: 180px; }
+  .splash__orb--3 { display: none; }
+}

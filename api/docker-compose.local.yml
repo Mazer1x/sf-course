@@ -1,0 +1,12 @@
+# Local dev overlay — use with:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
+services:
+  api:
+    ports:
+      - "8000:8000"
+
+  nginx:
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.local.conf:/etc/nginx/conf.d/default.conf:ro

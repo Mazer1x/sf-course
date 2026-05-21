@@ -1,0 +1,326 @@
+/* ══════════════════════════════════════
+   InputBar — Deep Current + UIverse Effects
+   Spinning gradient border (physical rotation)
+   ══════════════════════════════════════ */
+
+.chat-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 1;
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);
+  background: var(--c-surface-solid);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-xl);
+  transition: border-color var(--dur-normal) var(--ease-out);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Multiline textarea mode — align buttons to bottom */
+.chat-input--multiline {
+  align-items: flex-end;
+}
+
+/* ── Spinning gradient disc behind the input ── */
+.chat-input::before {
+  content: '';
+  position: absolute;
+  /* Make it large enough to cover any border area while spinning */
+  width: 200%;
+  height: 600%;
+  top: 50%;
+  left: 50%;
+  margin-left: -100%;
+  margin-top: -300%;
+  background: conic-gradient(
+    transparent 40%,
+    var(--c-accent) 47%,
+    var(--c-violet) 53%,
+    transparent 60%
+  );
+  opacity: 0.3;
+  transition: opacity var(--dur-slow) var(--ease-out);
+  animation: spin 3s linear infinite;
+  z-index: -2;
+}
+
+/* ── Inner fill covers the gradient, leaving only the 2px rim ── */
+.chat-input::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: calc(var(--r-xl) - 2px);
+  background: var(--c-surface-solid);
+  z-index: -1;
+}
+
+.chat-input:focus-within {
+  border-color: transparent;
+}
+
+.chat-input:focus-within::before {
+  opacity: 1;
+}
+
+/* ── Validation states ── */
+.chat-input--valid {
+  border-color: transparent;
+}
+.chat-input--valid::before {
+  background: conic-gradient(
+    transparent 40%,
+    var(--c-success) 47%,
+    #34d399 53%,
+    transparent 60%
+  );
+  opacity: 0.8;
+}
+.chat-input--valid:focus-within::before {
+  opacity: 1;
+}
+
+.chat-input--invalid:focus-within {
+  border-color: rgba(78, 111, 255, 0.15);
+}
+.chat-input--invalid:focus-within::before {
+  opacity: 0.4;
+}
+
+/* ── Field ── */
+
+.chat-input__field {
+  flex: 1;
+  min-width: 0;
+  padding: var(--sp-2) 0;
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--c-text);
+  position: relative;
+  z-index: 1;
+}
+.chat-input__field::placeholder {
+  color: var(--c-text-dim);
+}
+.chat-input__field:disabled {
+  opacity: 0.4;
+}
+
+/* ── Textarea variant ── */
+.chat-input__field--textarea {
+  resize: none;
+  overflow-y: auto;
+  max-height: 160px;
+  padding: var(--sp-2) 0;
+  /* scrollbar-width: thin removes the visual jump when scrollbar appears */
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border) transparent;
+}
+
+/* ── Send button ── */
+
+.chat-input__send {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: var(--c-gradient);
+  color: var(--c-on-accent);
+  flex-shrink: 0;
+  transition: all var(--dur-fast) var(--ease-out);
+  z-index: 1;
+  overflow: hidden;
+}
+
+.chat-input__send::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--c-shimmer), transparent);
+  transition: left 0.5s ease;
+}
+
+.chat-input__send:hover:not(:disabled)::after {
+  left: 100%;
+}
+
+.chat-input--valid .chat-input__send {
+  background: var(--c-success);
+}
+
+.chat-input__send:hover:not(:disabled) {
+  box-shadow: 0 0 24px var(--c-accent-glow);
+  transform: scale(1.06);
+}
+
+.chat-input__send:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ── Mic button ── */
+
+.chat-input__mic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--c-text-muted);
+  flex-shrink: 0;
+  transition: all var(--dur-fast) var(--ease-out);
+  z-index: 1;
+  border: 1px solid var(--c-border);
+}
+
+.chat-input__mic:hover:not(:disabled) {
+  color: var(--c-accent-light);
+  border-color: var(--c-accent);
+  box-shadow: 0 0 12px var(--c-accent-glow);
+}
+
+.chat-input__mic--active {
+  color: var(--c-error);
+  border-color: var(--c-error);
+  background: var(--c-error-bg);
+  animation: breatheGlow 1.5s ease-in-out infinite;
+}
+.chat-input__mic--active:hover:not(:disabled) {
+  color: var(--c-error);
+  border-color: var(--c-error);
+}
+
+.chat-input__mic--busy {
+  opacity: 0.6;
+}
+
+.chat-input__mic:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+/* ── Validation hint ── */
+
+.chat-input__hint {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: var(--sp-4);
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+  background: var(--c-surface);
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--c-border);
+  white-space: nowrap;
+  z-index: 10;
+  animation: fadeInUp 0.2s ease-out;
+}
+
+/* ── Spinner ── */
+
+.chat-input__spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--c-spinner-track);
+  border-top-color: var(--c-spinner-fill);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── will-change hints for animated elements ── */
+
+.chat-input::before {
+  will-change: transform, opacity;
+}
+
+.chat-input__send:hover:not(:disabled) {
+  will-change: transform;
+}
+
+/* ── Attachment strip ── */
+
+.chat-input--has-attachments {
+  flex-wrap: wrap;
+  padding-top: var(--sp-2);
+}
+
+.chat-input__attachments {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding-bottom: var(--sp-2);
+  padding-left: 2px;
+  order: -1;
+}
+
+.chat-input__attachment {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--c-border);
+}
+
+.chat-input__attachment-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.chat-input__attachment-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+  z-index: 2;
+}
+
+.chat-input__attachment:hover .chat-input__attachment-remove {
+  opacity: 1;
+}
+
+.chat-input__attachment-loader {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-input__attachment-loader::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}

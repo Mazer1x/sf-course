@@ -1,0 +1,47 @@
+.auth-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 24px;
+  background: var(--color-surface, #1e1e2e);
+  border: 1px solid var(--color-border, #333);
+  border-radius: 16px;
+  text-align: center;
+  max-width: 400px;
+  margin: 16px auto;
+}
+
+.auth-gate__icon {
+  font-size: 40px;
+}
+
+.auth-gate__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text, #fff);
+  margin: 0;
+}
+
+.auth-gate__text {
+  font-size: 14px;
+  color: var(--color-text-muted, #888);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.auth-gate__btn {
+  padding: 12px 24px;
+  background: var(--color-accent, #7c5cbf);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  margin-top: 4px;
+}
+
+.auth-gate__btn:hover {
+  opacity: 0.9;
+}

@@ -1,0 +1,219 @@
+/* ═══════════════════════════════════════
+   EditorTour — Spotlight onboarding overlay
+   ═══════════════════════════════════════ */
+
+/* ── Full-screen root ── */
+.et-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9900;
+  pointer-events: none;
+}
+
+/* ── Spotlight: large box-shadow creates backdrop ── */
+.et-spotlight {
+  position: fixed;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 9999px rgba(4, 4, 14, 0.72),
+    0 0 0 2px rgba(78, 111, 255, 0.6),
+    0 0 0 5px rgba(78, 111, 255, 0.15),
+    0 0 30px rgba(78, 111, 255, 0.25);
+  pointer-events: all;
+  cursor: default;
+  z-index: 9901;
+  transition: top 0.28s cubic-bezier(0.16,1,0.3,1),
+              left 0.28s cubic-bezier(0.16,1,0.3,1),
+              width 0.28s cubic-bezier(0.16,1,0.3,1),
+              height 0.28s cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ── Tooltip card ── */
+.et-tooltip {
+  position: fixed;
+  width: 300px;
+  background: #0e1122;
+  border: 1px solid rgba(78, 111, 255, 0.25);
+  border-radius: 16px;
+  padding: 20px;
+  pointer-events: all;
+  z-index: 9902;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 4px 16px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .et-tooltip {
+  background: #ffffff;
+  border-color: rgba(78, 111, 255, 0.2);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Arrow: rotated square (diamond) pinned to tooltip edge ── */
+.et-arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #0e1122;
+  border: 1px solid rgba(78, 111, 255, 0.25);
+  pointer-events: none;
+  transform: rotate(45deg);
+  z-index: -1;
+}
+
+[data-theme="light"] .et-arrow {
+  background: #ffffff;
+}
+
+.et-arrow--top {
+  top: -5px;
+  border-bottom: none;
+  border-right: none;
+}
+
+.et-arrow--bottom {
+  bottom: -5px;
+  border-top: none;
+  border-left: none;
+}
+
+.et-arrow--left {
+  left: -5px;
+  border-top: none;
+  border-right: none;
+}
+
+.et-arrow--right {
+  right: -5px;
+  border-bottom: none;
+  border-left: none;
+}
+
+/* ── Step badge ── */
+.et-step-badge {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.et-step-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, #4e6fff, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.et-step-total {
+  font-size: 13px;
+  color: var(--c-text-dim, #4c5278);
+  font-weight: 500;
+}
+
+/* ── Title ── */
+.et-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-text, #e4e8f8);
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+[data-theme="light"] .et-title { color: #14172a; }
+
+/* ── Body ── */
+.et-body {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--c-text-secondary, #a0a8cc);
+  margin: 0 0 18px;
+}
+
+[data-theme="light"] .et-body { color: #3d4566; }
+
+/* ── Footer ── */
+.et-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Progress dots */
+.et-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.et-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(100, 130, 255, 0.2);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.et-dot--done {
+  background: rgba(78, 111, 255, 0.4);
+}
+
+.et-dot--active {
+  width: 18px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #4e6fff, #7c3aed);
+}
+
+/* Action buttons */
+.et-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.et-skip {
+  background: none;
+  border: none;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--c-text-dim, #4c5278);
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+
+.et-skip:hover { color: var(--c-text-muted, #7c84aa); }
+
+.et-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #4e6fff 0%, #7c3aed 100%);
+  border: none;
+  border-radius: 99px;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s, transform 0.1s;
+  box-shadow: 0 4px 16px rgba(78, 111, 255, 0.35);
+}
+
+.et-next:hover { opacity: 0.9; transform: translateY(-1px); }
+.et-next:active { transform: translateY(0); }

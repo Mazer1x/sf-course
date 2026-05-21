@@ -1,0 +1,66 @@
+/* ══════════════════════════════════════
+   ThemeToggle — Sun/Moon switch
+   ══════════════════════════════════════ */
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.theme-toggle__track {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  border-radius: var(--r-full);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  transition: background var(--dur-normal) ease, border-color var(--dur-normal) ease;
+  display: flex;
+  align-items: center;
+  padding: 0 3px;
+}
+
+.theme-toggle__track:hover {
+  border-color: var(--c-border-hi);
+}
+
+.theme-toggle__thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--c-gradient);
+  box-shadow: 0 0 8px var(--c-accent-glow);
+  position: relative;
+  z-index: 2;
+}
+
+/* Icons positioned at each end of the track */
+.theme-toggle__icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--c-text-dim);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.theme-toggle__icon--sun {
+  right: 5px;
+}
+
+.theme-toggle__icon--moon {
+  left: 5px;
+}
+
+/* In dark mode: moon is visible (on left), sun is dimmed (on right) */
+[data-theme="dark"] .theme-toggle__icon--moon {
+  color: var(--c-accent-light);
+}
+
+/* In light mode: sun is visible (on right), moon is dimmed (on left) */
+[data-theme="light"] .theme-toggle__icon--sun {
+  color: var(--c-warning);
+}

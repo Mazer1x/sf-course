@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-02-06T18:01:53.775194",
+  "total_scenarios": 42,
+  "passed": 39,
+  "failed": 3,
+  "technical_issues": [
+    {
+      "type": "execution_error",
+      "severity": "high",
+      "scenario": "Брендинговое агентство - полный путь",
+      "business_type": "marketing_agency",
+      "description": "Ошибка выполнения: Button 'Активные' not found. Available buttons: ['Без анимаций', 'Деликатные', 'Средние', 'Максимум анимаций', '◀️ Назад', '🔄 Начать опрос сначала']"
+    },
+    {
+      "type": "execution_error",
+      "severity": "high",
+      "scenario": "Брендинговое агентство - полный путь",
+      "business_type": "marketing_agency",
+      "description": "Ошибка выполнения: Traceback (most recent call last):\n  File \"C:\\Users\\panvo\\Desktop\\Projects\\automatoria\\tg-bot\\tests\\b2b\\scenario_runner.py\", line 433, in execute\n    await self._answer_button(scenario.animations, \"an"
+    },
+    {
+      "type": "execution_error",
+      "severity": "high",
+      "scenario": "Fullstack разработчик - средний путь",
+      "business_type": "portfolio_dev",
+      "description": "Ошибка выполнения: Button 'Активные' not found. Available buttons: ['Без анимаций', 'Деликатные', 'Средние', 'Максимум анимаций', '◀️ Назад', '🔄 Начать опрос сначала']"
+    },
+    {
+      "type": "execution_error",
+      "severity": "high",
+      "scenario": "Fullstack разработчик - средний путь",
+      "business_type": "portfolio_dev",
+      "description": "Ошибка выполнения: Traceback (most recent call last):\n  File \"C:\\Users\\panvo\\Desktop\\Projects\\automatoria\\tg-bot\\tests\\b2b\\scenario_runner.py\", line 433, in execute\n    await self._answer_button(scenario.animations, \"an"
+    },
+    {
+      "type": "execution_error",
+      "severity": "high",
+      "scenario": "Магазин подарков - средний путь",
+      "business_type": "retail_misc",
+      "description": "Ошибка выполнения: Button 'Активные' not found. Available buttons: ['Без анимаций', 'Деликатные', 'Средние', 'Максимум анимаций', '◀️ Назад', '🔄 Начать опрос сначала']"
+    },
+    {
+      "type": "execution_error",
+      "severity": "high",
+      "scenario": "Магазин подарков - средний путь",
+      "business_type": "retail_misc",
+      "description": "Ошибка выполнения: Traceback (most recent call last):\n  File \"C:\\Users\\panvo\\Desktop\\Projects\\automatoria\\tg-bot\\tests\\b2b\\scenario_runner.py\", line 433, in execute\n    await self._answer_button(scenario.animations, \"an"
+    },
+    {
+      "type": "button_mismatch",
+      "severity": "medium",
+      "description": "В 6 сценариях не найдены ожидаемые кнопки.",
+      "recommendation": "Проверить соответствие текстов кнопок в тестах и в боте."
+    }
+  ],
+  "ux_issues": [
+    {
+      "type": "ux_long_questions",
+      "severity": "low",
+      "description": "42 вопросов имеют текст длиннее 500 символов.",
+      "recommendation": "Сократить тексты вопросов для лучшей читаемости на мобильных."
+    }
+  ],
+  "product_issues": [
+    {
+      "type": "feature_underused_cards",
+      "severity": "medium",
+      "description": "Менее 30% сценариев используют карточки товаров/услуг.",
+      "recommendation": "Увеличить покрытие функционала карточек товаров."
+    },
+    {
+      "type": "feature_underused_faq",
+      "severity": "low",
+      "description": "Менее 20% сценариев используют FAQ.",
+      "recommendation": "Добавить тестирование FAQ для большего количества сценариев."
+    }
+  ],
+  "recommendations": [
+    "[СРЕДНЕ] Проверить соответствие текстов кнопок в тестах и в боте.",
+    "[СРЕДНЕ] Увеличить покрытие функционала карточек товаров.",
+    "[НИЗКО] Сократить тексты вопросов для лучшей читаемости на мобильных.",
+    "[НИЗКО] Добавить тестирование FAQ для большего количества сценариев."
+  ]
+}

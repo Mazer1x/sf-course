@@ -1,0 +1,746 @@
+/* ══════════════════════════════════════════════════
+   SurveyView — True Liquid Glass UI
+   Technique: SVG feTurbulence + feDisplacementMap
+   applied to ::after with backdrop-filter for real
+   optical refraction. Prismatic border via CSS mask.
+   Chrome/Edge: full effect. Safari/FF: graceful fallback.
+   ══════════════════════════════════════════════════ */
+
+/* ── Root: full-screen canvas ── */
+.sv-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #07071a;
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+
+/* ══ Atmospheric background ══════════════════════ */
+
+.sv-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Glowing orbs — provide the visually complex
+   background that makes backdrop-filter visible */
+.sv-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.sv-orb--1 {
+  width: 75vmax;
+  height: 75vmax;
+  top: -30%;
+  left: -20%;
+  background: radial-gradient(ellipse at center, rgba(60, 100, 255, 0.22) 0%, transparent 60%);
+  filter: blur(50px);
+  animation: sv-drift-1 24s ease-in-out infinite alternate;
+}
+
+.sv-orb--2 {
+  width: 60vmax;
+  height: 60vmax;
+  bottom: -25%;
+  right: -15%;
+  background: radial-gradient(ellipse at center, rgba(140, 50, 255, 0.2) 0%, transparent 60%);
+  filter: blur(60px);
+  animation: sv-drift-2 30s ease-in-out infinite alternate;
+}
+
+.sv-orb--3 {
+  width: 45vmax;
+  height: 45vmax;
+  top: 35%;
+  left: 40%;
+  background: radial-gradient(ellipse at center, rgba(60, 120, 255, 0.12) 0%, transparent 65%);
+  filter: blur(80px);
+  animation: sv-drift-3 19s ease-in-out infinite alternate;
+}
+
+.sv-orb--4 {
+  width: 35vmax;
+  height: 35vmax;
+  top: 5%;
+  right: 15%;
+  background: radial-gradient(ellipse at center, rgba(180, 100, 255, 0.12) 0%, transparent 65%);
+  filter: blur(70px);
+  animation: sv-drift-2 38s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes sv-drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(7%, 9%) scale(1.1); }
+}
+@keyframes sv-drift-2 {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-9%, -6%) scale(1.14); }
+}
+@keyframes sv-drift-3 {
+  from { transform: translate(0, 0) scale(1) rotate(0deg); }
+  to   { transform: translate(-6%, 11%) scale(0.93) rotate(18deg); }
+}
+
+/* Subtle perspective grid */
+.sv-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(78, 111, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78, 111, 255, 0.028) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+/* ══ Top bar ══════════════════════════════════════ */
+
+.sv-topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-6);
+  /* Topbar is also glass — lighter treatment */
+  background: rgba(7, 7, 26, 0.6);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.sv-topbar__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.sv-topbar__logo img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.sv-topbar__logo span {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.04em;
+}
+
+.sv-topbar__progress {
+  flex: 1;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.sv-stage-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.sv-progress-track {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.sv-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4e6fff, #7c3aed);
+  border-radius: var(--r-full);
+}
+
+.sv-progress-pct {
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+  min-width: 28px;
+  text-align: right;
+}
+
+.sv-cabinet-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--r-full);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: var(--fs-xs);
+  font-family: var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all var(--dur-fast) ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+  flex-shrink: 0;
+}
+.sv-cabinet-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ══ Main stage ══════════════════════════════════ */
+
+.sv-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-8) var(--sp-4);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ══ Glass card — LIQUID GLASS CORE ══════════════
+
+   Layer order (back to front):
+   1. ::after  — backdrop distortion (SVG refraction + blur)
+   2. card bg  — semi-transparent tinted surface
+   3. ::before — prismatic edge border + specular rim
+   4. content  — question text, inputs, buttons
+
+═══════════════════════════════════════════════════ */
+
+.sv-card-wrapper {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.sv-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: var(--sp-10) var(--sp-8);
+  border-radius: 28px;
+
+  /* Surface: near-invisible tint — background shows through almost fully */
+  background: rgba(255, 255, 255, 0.015);
+
+  /* Specular rim highlights — top edge bright, bottom slightly dark */
+  box-shadow:
+    /* top rim: bright specular highlight */
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    /* left rim */
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    /* right rim */
+    inset -1px 0 0 rgba(255, 255, 255, 0.08),
+    /* bottom shadow: glass bottom edge */
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    /* outer depth shadow */
+    0 40px 100px rgba(0, 0, 0, 0.6),
+    0 8px 32px rgba(50, 80, 255, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+/* ── Layer 1 (back): Liquid glass refraction ──
+   This ::after gets:
+     backdrop-filter → blurs background behind the card
+     filter: url(#lg-distort) → SVG displacement distorts
+     the blurred background → creates optical refraction
+   Only Chromium renders the distortion; others get blur only.
+*/
+.sv-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 28px;
+  /* The SVG filter distorts the source graphic.
+     When combined with backdrop-filter, the distorted
+     "source" is the blurred background = refraction. */
+  backdrop-filter: blur(4px) saturate(1.2) brightness(1.02);
+  -webkit-backdrop-filter: blur(4px) saturate(1.2) brightness(1.02);
+  filter: url(#lg-distort);
+  overflow: hidden;
+}
+
+/* ── Layer 3 (top): Prismatic iridescent border ──
+   CSS mask trick: gradient fills border-box,
+   mask cuts out padding-box → only the 1px border
+   area is visible, showing the prismatic gradient.
+*/
+.sv-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  padding: 1px;           /* border thickness */
+  pointer-events: none;
+  z-index: 2;
+
+  /* Prismatic gradient: RGB color split around the perimeter */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 140, 140, 0.55) 0%,
+    rgba(255, 255, 255, 0.75) 15%,
+    rgba(160, 140, 255, 0.45) 35%,
+    rgba(255, 255, 255, 0.65) 52%,
+    rgba(140, 200, 255, 0.4) 68%,
+    rgba(255, 255, 255, 0.6) 82%,
+    rgba(255, 200, 140, 0.45) 100%
+  );
+
+  /* Mask: show only the 1px border ring */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.sv-card__question {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.6vw, 1.55rem);
+  font-weight: var(--fw-semi);
+  line-height: 1.38;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  letter-spacing: -0.015em;
+  /* Subtle text shadow for depth — liquid-glass papers have
+     text floating slightly above the glass surface */
+  text-shadow: 0 1px 12px rgba(80, 120, 255, 0.2);
+}
+
+/* ══ Buttons in card ════════════════════════════ */
+
+.sv-buttons {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ══ Input row ══════════════════════════════════ */
+
+.sv-input-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.sv-divider {
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.25);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.sv-divider::before,
+.sv-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* ══ Error ════════════════════════════════════════ */
+
+.sv-error {
+  font-size: var(--fs-sm);
+  color: var(--c-error);
+  padding: var(--sp-3) var(--sp-4);
+  background: rgba(248, 113, 113, 0.08);
+  border-radius: var(--r-md);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+}
+
+/* ══ Auto-loading ════════════════════════════════ */
+
+.sv-auto-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: var(--fs-sm);
+  padding: var(--sp-2) 0;
+}
+
+.sv-auto-loading__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-top-color: rgba(100, 130, 255, 0.8);
+  border-radius: 50%;
+  animation: sv-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes sv-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ══ Back button ════════════════════════════════ */
+
+.sv-back-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  /* Glass treatment on button too */
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--r-full);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: var(--fs-sm);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all var(--dur-fast) ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.sv-back-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.75);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.sv-back-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ══ Generate mode (variant picker) ════════════ */
+
+.sv-gen-mode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.sv-gen-mode__toggle {
+  position: relative;
+  display: flex;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--r-full);
+  padding: 4px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.sv-gen-mode__slider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: calc(50% - 4px);
+  background: linear-gradient(135deg, #4e6fff 0%, #7c3aed 100%);
+  border-radius: var(--r-full);
+  transition: transform var(--dur-normal) var(--ease-spring);
+  box-shadow:
+    0 2px 16px rgba(78, 111, 255, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  pointer-events: none;
+}
+.sv-gen-mode__slider--left  { transform: translateX(0); }
+.sv-gen-mode__slider--right { transform: translateX(calc(100%)); }
+
+.sv-gen-mode__opt {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: var(--sp-3) var(--sp-2);
+  border-radius: var(--r-full);
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+  color: rgba(255, 255, 255, 0.35);
+}
+.sv-gen-mode__opt--on { color: rgba(255, 255, 255, 0.95); }
+.sv-gen-mode__opt:disabled { cursor: not-allowed; opacity: 0.45; }
+
+.sv-gen-mode__icon { font-size: var(--fs-lg); line-height: 1; }
+.sv-gen-mode__name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  font-family: var(--font-display);
+}
+.sv-gen-mode__sub { font-size: var(--fs-xs); opacity: 0.7; }
+
+/* ── CTA button — glass pill with gradient fill ── */
+.sv-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  width: 100%;
+  padding: var(--sp-4) var(--sp-6);
+  background: linear-gradient(135deg, #4e6fff 0%, #7c3aed 100%);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semi);
+  font-family: var(--font-display);
+  border: none;
+  border-radius: var(--r-full);
+  cursor: pointer;
+  box-shadow:
+    0 4px 28px rgba(78, 111, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  transition: all var(--dur-fast) ease;
+  letter-spacing: 0.01em;
+}
+.sv-cta-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 8px 36px rgba(78, 111, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.sv-cta-btn:active:not(:disabled) { transform: translateY(0); }
+.sv-cta-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.sv-cta-btn__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: sv-spin 0.8s linear infinite;
+}
+
+/* ══ Variant selector (inside card) ════════════ */
+.sv-variants { display: flex; flex-direction: column; }
+
+/* ══ Generation overlay — same liquid glass system ═
+
+   Uses the same ::after + ::before technique as sv-card
+   but with slightly heavier blur for the modal feel.
+════════════════════════════════════════════════════ */
+
+.sv-gen-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6);
+}
+
+.sv-gen-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 420px;
+  padding: var(--sp-10) var(--sp-8);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.07);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset -1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 50px 120px rgba(0, 0, 0, 0.7),
+    0 8px 40px rgba(50, 80, 255, 0.12);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+/* Refraction layer for generation card */
+.sv-gen-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 32px;
+  backdrop-filter: blur(24px) saturate(1.8) brightness(1.08);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8) brightness(1.08);
+  filter: url(#lg-distort);
+  overflow: hidden;
+}
+
+/* Prismatic border for generation card */
+.sv-gen-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+
+  background: linear-gradient(
+    115deg,
+    rgba(255, 100, 150, 0.6) 0%,
+    rgba(255, 255, 255, 0.8) 18%,
+    rgba(130, 100, 255, 0.5) 38%,
+    rgba(255, 255, 255, 0.7) 55%,
+    rgba(100, 200, 255, 0.45) 72%,
+    rgba(255, 255, 255, 0.65) 85%,
+    rgba(255, 170, 100, 0.5) 100%
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Progress ring */
+.sv-gen-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  /* Subtle ring glow */
+  filter: drop-shadow(0 0 16px rgba(78, 111, 255, 0.35));
+}
+
+.sv-gen-ring__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.sv-gen-ring__track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 5;
+}
+
+.sv-gen-ring__fill {
+  fill: none;
+  stroke: url(#sv-ring-gradient);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 276.46;
+  stroke-dashoffset: 276.46;
+}
+
+.sv-gen-ring__pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semi);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.sv-gen-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semi);
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  letter-spacing: -0.015em;
+  text-shadow: 0 1px 12px rgba(80, 120, 255, 0.3);
+}
+
+.sv-gen-node-label {
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+  text-align: center;
+  min-height: 1.4em;
+  letter-spacing: 0.01em;
+}
+
+/* Linear progress bar */
+.sv-gen-bar-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.sv-gen-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4e6fff, #7c3aed);
+  border-radius: var(--r-full);
+  box-shadow: 0 0 12px rgba(78, 111, 255, 0.55);
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Stop button — glass pill */
+.sv-gen-stop {
+  padding: var(--sp-2) var(--sp-6);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--r-full);
+  color: rgba(255, 255, 255, 0.38);
+  font-size: var(--fs-sm);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all var(--dur-fast) ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  margin-top: var(--sp-1);
+}
+
+.sv-gen-stop:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.28);
+  color: rgba(248, 113, 113, 0.85);
+}
+
+/* ══ Responsive ═══════════════════════════════ */
+
+@media (max-width: 640px) {
+  .sv-card {
+    padding: var(--sp-8) var(--sp-5);
+    border-radius: 22px;
+  }
+  .sv-card::after  { border-radius: 22px; }
+  .sv-card::before { border-radius: 22px; }
+
+  .sv-topbar { padding: var(--sp-3) var(--sp-4); }
+  .sv-topbar__logo span { display: none; }
+
+  .sv-gen-card {
+    padding: var(--sp-8) var(--sp-5);
+    border-radius: 24px;
+  }
+  .sv-gen-card::after  { border-radius: 24px; }
+  .sv-gen-card::before { border-radius: 24px; }
+
+  .sv-gen-ring { width: 80px; height: 80px; }
+  .sv-gen-ring__pct { font-size: var(--fs-base); }
+}

@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-02-06T18:00:56.740348",
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "by_type": {
+    "software": {
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "results": [
+    {
+      "name": "Веб-студия - минимальный",
+      "type": "software",
+      "success": true,
+      "steps": 33,
+      "errors": [],
+      "duration": 71.874081
+    },
+    {
+      "name": "Мобильная разработка - средний путь",
+      "type": "software",
+      "success": true,
+      "steps": 49,
+      "errors": [],
+      "duration": 93.058551
+    }
+  ]
+}

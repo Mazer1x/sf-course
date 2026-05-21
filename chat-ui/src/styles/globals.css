@@ -1,0 +1,296 @@
+/* ── Fonts: Syne (geometric display) + Outfit (modern body) ── */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+
+/* ══════════════════════════════════════════
+   Automatoria — Theme System
+   Dark: Deep Current (cosmic dark + neon)
+   Light: Crystal Surface (clean + accent)
+   ══════════════════════════════════════════ */
+
+/* ── Shared tokens (don't change between themes) ── */
+:root {
+  /* ── Brand gradient: blue → violet ── */
+  --c-accent:        #4e6fff;
+  --c-accent-light:  #7b93ff;
+  --c-accent-deep:   #3a52d0;
+  --c-violet:        #7c3aed;
+  --c-violet-light:  #a78bfa;
+  --c-gradient:      linear-gradient(135deg, #4e6fff 0%, #7c3aed 100%);
+  --c-gradient-h:    linear-gradient(90deg, #4e6fff, #7c3aed);
+
+  /* ── Semantic ── */
+  --c-success:       #34d399;
+  --c-success-glow:  rgba(52, 211, 153, 0.22);
+  --c-error:         #f87171;
+  --c-error-bg:      rgba(248, 113, 113, 0.08);
+  --c-warning:       #fbbf24;
+
+  /* ── Spacing ── */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px;  --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px;  --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px;
+
+  /* ── Typography ── */
+  --font-display: 'Syne', 'Segoe UI', system-ui, sans-serif;
+  --font-sans:    'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --fs-xs:   0.75rem;
+  --fs-sm:   0.875rem;
+  --fs-base: 1rem;
+  --fs-lg:   1.125rem;
+  --fs-xl:   1.25rem;
+  --fs-2xl:  1.5rem;
+  --fs-3xl:  2rem;
+  --fs-4xl:  2.75rem;
+  --fs-5xl:  3.5rem;
+
+  --fw-light:   300;
+  --fw-normal:  400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+  --fw-extra:   800;
+
+  --lh-tight:   1.2;
+  --lh-normal:  1.5;
+  --lh-relaxed: 1.7;
+
+  /* ── Radii ── */
+  --r-sm:   8px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   20px;
+  --r-2xl:  24px;
+  --r-full: 9999px;
+
+  /* ── Transitions ── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast:    150ms;
+  --dur-normal:  250ms;
+  --dur-slow:    400ms;
+}
+
+/* ══════════════════════════════════════════
+   DARK THEME (default) — Deep Current
+   ══════════════════════════════════════════ */
+
+:root,
+[data-theme="dark"] {
+  --c-accent-glow:   rgba(78, 111, 255, 0.28);
+  --c-violet-glow:   rgba(124, 58, 237, 0.22);
+
+  --c-user:          #162454;
+  --c-user-light:    #1e3070;
+  --c-user-text:     #c0d0ff;
+
+  --c-bg:            #06060f;
+  --c-surface:       rgba(90, 120, 255, 0.06);
+  --c-surface-solid: #0c0e1c;
+  --c-surface-hover: rgba(90, 120, 255, 0.10);
+  --c-border:        rgba(100, 130, 255, 0.13);
+  --c-border-hi:     rgba(100, 130, 255, 0.26);
+
+  --c-text:          #e4e8f8;
+  --c-text-secondary:#a0a8cc;
+  --c-text-muted:    #7c84aa;
+  --c-text-dim:      #4c5278;
+
+  --c-avatar-bg:     #000;
+  --c-on-accent:     #fff;
+  --c-shimmer:       rgba(255, 255, 255, 0.15);
+  --c-spinner-track: rgba(255, 255, 255, 0.2);
+  --c-spinner-fill:  #fff;
+  --c-info-entry:    rgba(11, 13, 25, 0.6);
+  --c-info-entry-hover: rgba(11, 13, 25, 0.8);
+
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-md:  0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg:  0 8px 32px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 24px var(--c-accent-glow);
+  --shadow-glow-v: 0 0 24px var(--c-violet-glow);
+
+  --noise-blend: screen;
+  --noise-opacity: 0.016;
+  --scrollbar-thumb: rgba(78, 111, 255, 0.10);
+  --scrollbar-thumb-hover: rgba(78, 111, 255, 0.20);
+  --progress-track: rgba(255, 245, 225, 0.03);
+}
+
+/* ══════════════════════════════════════════
+   LIGHT THEME — Crystal Surface
+   ══════════════════════════════════════════ */
+
+[data-theme="light"] {
+  --c-accent-glow:   rgba(78, 111, 255, 0.18);
+  --c-violet-glow:   rgba(124, 58, 237, 0.14);
+
+  --c-user:          #dde7ff;
+  --c-user-light:    #c8d6ff;
+  --c-user-text:     #1e2d58;
+
+  --c-bg:            #f0f2f9;
+  --c-surface:       rgba(78, 111, 255, 0.05);
+  --c-surface-solid: #ffffff;
+  --c-surface-hover: rgba(78, 111, 255, 0.09);
+  --c-border:        rgba(78, 111, 255, 0.16);
+  --c-border-hi:     rgba(78, 111, 255, 0.30);
+
+  --c-text:          #14172a;
+  --c-text-secondary:#3d4566;
+  --c-text-muted:    #5a6080;
+  --c-text-dim:      #8892b0;
+
+  --c-avatar-bg:     #eef0f7;
+  --c-on-accent:     #fff;
+  --c-shimmer:       rgba(78, 111, 255, 0.10);
+  --c-spinner-track: rgba(78, 111, 255, 0.15);
+  --c-spinner-fill:  var(--c-accent);
+  --c-info-entry:    rgba(255, 255, 255, 0.7);
+  --c-info-entry-hover: rgba(255, 255, 255, 0.9);
+
+  --c-error-bg:      rgba(248, 113, 113, 0.06);
+
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md:  0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg:  0 8px 32px rgba(0, 0, 0, 0.10);
+  --shadow-glow: 0 0 24px var(--c-accent-glow);
+  --shadow-glow-v: 0 0 24px var(--c-violet-glow);
+
+  --noise-blend: multiply;
+  --noise-opacity: 0.02;
+  --scrollbar-thumb: rgba(78, 111, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(78, 111, 255, 0.28);
+  --progress-track: rgba(78, 111, 255, 0.06);
+}
+
+/* ══════════════════════════
+   Reset
+   ══════════════════════════ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+}
+[data-theme="light"] { color-scheme: light; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  height: 100dvh;
+  height: calc(var(--vh, 1dvh) * 100);
+  transition: background var(--dur-slow) ease, color var(--dur-slow) ease;
+}
+
+/* ── Subtle noise texture ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  mix-blend-mode: var(--noise-blend);
+}
+
+#root { height: 100%; }
+
+a { color: var(--c-accent-light); text-decoration: none; }
+a:hover { text-decoration: underline; }
+[data-theme="light"] a { color: var(--c-accent-deep); }
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea { font-family: inherit; color: inherit; background: none; border: none; outline: none; }
+img { display: block; max-width: 100%; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ── App states ── */
+
+.app-loading {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: var(--sp-4);
+  color: var(--c-text-muted);
+}
+.app-error button {
+  padding: var(--sp-3) var(--sp-6);
+  background: var(--c-gradient);
+  color: var(--c-on-accent);
+  border-radius: var(--r-full);
+  font-weight: var(--fw-medium);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.app-error button:hover {
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+/* ── Keyframes ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes typingDot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -15px) scale(1.05); }
+  66% { transform: translate(-10px, 10px) scale(0.97); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* ── UIverse: breathing glow ── */
+@keyframes breatheGlow {
+  0%, 100% { box-shadow: 0 0 16px var(--c-accent-glow), 0 0 32px rgba(124, 58, 237, 0); }
+  50%      { box-shadow: 0 0 24px var(--c-accent-glow), 0 0 48px var(--c-violet-glow); }
+}
+
+/* ── UIverse: border shimmer ── */
+@keyframes borderShimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
